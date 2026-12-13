@@ -1,0 +1,49 @@
+    <%- include('../layout/header.ejs')%>
+    <link rel="stylesheet" href="/css/user.css">
+    <title><%= title%></title>
+</head>
+<body>
+    <!--* header section starts here -->
+    <%- include('../layout/navbar.ejs')%>
+    <!--* header section ends here -->
+
+    <!--* main section starts here -->
+    <main>
+        <!--* Add task section starts here -->
+        <section class="add-task-sec section-padding">
+            <div class="container-fluid">
+                <div class="task-form-cntn">
+                    <h2 class="task-form-head text-capitalize text-center text-white">Edit task</h2>
+                    <form action="/editTask" method="post">
+
+                        <input type="hidden" name="taskId" value="<%= data.taskId%>">
+
+                        <label class="form-label" for="taskTitle">title</label>
+                        <input class="form-control" type="text" name="taskTitle" id="taskTitle" placeholder="Enter task title" value="<%= data.taskTitle%>" readonly>
+
+
+                        <label class="form-label" for="taskDesc">description</label>
+                        <textarea class="form-control w-100" name="taskDesc" id="taskDesc" placeholder="Enter task description"><%= data.taskDesc%></textarea>
+
+                        <label class="form-label" for="taskMember">no. of team members</label>
+                        <input class="form-control" type="number" name="taskMember" id="taskMember" placeholder="Enter count of team members" value="<%= data.taskMember%>">
+
+                        <label class="form-label" for="taskDate">assignment date</label>
+                        <input class="form-control" type="date" name="taskDate" id="taskDate" value="<%= data.taskDate%>" readonly>
+                        
+                        <label class="form-label" for="taskCompletionDate">completion date</label>
+                        <input class="form-control" type="date" name="taskCompletionDate" id="taskCompletionDate" value="<%= data.taskCompletionDate%>">
+
+
+                        <input class="w-100" type="submit" value="edit task">
+
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!--* Add task section ends here -->
+    </main>
+    <!--* main section ends here -->
+
+
+    <%- include('../layout/footer.ejs')%>

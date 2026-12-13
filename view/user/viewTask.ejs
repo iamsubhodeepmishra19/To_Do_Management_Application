@@ -1,0 +1,62 @@
+    <%- include('../layout/header.ejs')%>
+    <link rel="stylesheet" href="/css/user.css">
+    <title><%= title%></title>
+</head>
+<body>
+    <!--* header section starts here -->
+    <%- include('../layout/navbar.ejs')%>
+    <!--* header section ends here -->
+
+    <!--* main section starts here -->
+    <main>
+        <!--* View tasks section starts here -->
+        <section class="view-tasks-sec section-padding">
+            <div class="container-fluid">
+                <div class="view-tasks-cntn overflow-auto">
+                    <h2 class="table-head text-capitalize"> all tasks </h2>
+                    <table class="table mb-0 text-center">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase" scope="col">sl no.</th>
+                                <th class="text-uppercase" scope="col">title</th>
+                                <th class="text-uppercase" scope="col">description</th>
+                                <th class="text-uppercase" scope="col">number of members</th>
+                                <th class="text-uppercase" scope="col">assignment date</th>
+                                <th class="text-uppercase" scope="col">completion date</th>
+                                <th class="text-uppercase" scope="col">option</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%if(data.length>0){%>
+                                <%data.map((task,index)=>{%>
+                                    <tr>
+                                        <th scope="row"><%= index+1%></th>
+                                        <td class="text-start"><%= task.taskTitle.split(" ").map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(" ") %></td>
+                                        <td><%= task.taskDesc.charAt(0).toUpperCase()+task.taskDesc.slice(1) %></td>
+                                        <td><%= task.taskMember%></td>
+                                        <td><%= task.taskDate%></td>
+                                        <td>
+                                            <%= task.taskCompletionDate.length===0 ? "____ ____" : task.taskCompletionDate %>
+                                        </td>
+                                        <td>
+                                            <a href="/edit-task/<%= task.taskId%>" class="btn btn-success text-uppercase">edit</a>
+                                            <a href="/delete-task/<%= task.taskId%>" class="btn btn-danger text-uppercase">delete</a>
+                                        </td>
+                                    </tr>
+                                <%})%>
+                            <%}else{%>
+                                <tr>
+                                    <td class="text-capitalize" colspan="7">no tasks added</td>
+                                </tr>
+                            <%}%>
+                        </tbody>
+                    </table>
+                </div>               
+            </div>
+        </section>
+        <!--* View tasks section ends here -->
+    </main>
+    <!--* main section ends here -->
+
+
+    <%- include('../layout/footer.ejs')%>

@@ -1,0 +1,42 @@
+    <%- include('../layout/header.ejs')%>
+    <link rel="stylesheet" href="/css/user.css">
+    <title><%= title%></title>
+</head>
+<body>
+    <!--* header section starts here -->
+    <%- include('../layout/navbar.ejs')%>
+    <!--* header section ends here -->
+
+    <!--* main section starts here -->
+    <main>
+        <!--* Add task section starts here -->
+        <section class="add-task-sec section-padding">
+            <div class="container-fluid">
+                <div class="task-form-cntn">
+                    <h2 class="task-form-head text-capitalize text-center text-white">add new task</h2>
+                    <form action="/submitNewTask" method="post">
+                        <label class="form-label" for="taskTitle">title</label>
+                        <input class="form-control" type="text" name="taskTitle" id="taskTitle" placeholder="Enter task title">
+
+
+                        <label class="form-label" for="taskDesc">description</label>
+                        <textarea class="form-control w-100" name="taskDesc" id="taskDesc" placeholder="Enter task description"></textarea>
+
+                        <label class="form-label" for="taskMember">no. of team members</label>
+                        <input class="form-control" type="number" name="taskMember" id="taskMember" placeholder="Enter count of team members">
+
+                        <label class="form-label" for="taskDate">assignment date</label>
+                        <input class="form-control" type="date" name="taskDate" id="taskDate">
+
+                        <input class="w-100" type="submit" value="add task">
+
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!--* Add task section ends here -->
+    </main>
+    <!--* main section ends here -->
+
+
+    <%- include('../layout/footer.ejs')%>

@@ -1,0 +1,45 @@
+    <%- include('layout/header.ejs')%>
+    <title><%= title%></title>
+    <link rel="stylesheet" href="css/home.css">
+  </head>
+  <body>
+
+    <!--* header section starts here -->
+    <%- include('layout/navbar.ejs')%>
+    <!--* header section ends here -->
+   
+    <main>
+    <section class="banner-sec section-padding">
+        <div class="container-fluid">
+            <div class="banner-cntn text-center">
+
+                <h1 class="title1">
+                    Organize your work.
+                    <br>
+                    <span>Achieve more every day.</span>
+                </h1>
+
+                <p class="banner-desc">
+                    Manage your tasks, keep track of responsibilities
+                    and stay on top of deadlines. Bring everything
+                    together with Taskora.
+                </p>
+
+                <div class="banner-btns">
+                    <a href="/add-task" class="btn-primary-custom">
+                        Get started
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="/view-task" class="btn-secondary-custom">
+                        View tasks
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <%- include('layout/footer.ejs')%>
+

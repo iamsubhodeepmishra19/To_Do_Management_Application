@@ -1,0 +1,19 @@
+{
+  "name": "node_to_do_management_application",
+  "version": "1.0.0",
+  "description": "node_to_do_mgmt_application",
+  "main": "server.js",
+  "scripts": {
+    "test": "test",
+    "start": "nodemon server.js"
+  },
+  "author": "Subhodeep Mishra",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
